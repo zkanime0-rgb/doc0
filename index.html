@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bunny — A Tiny Shrine</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg1: #ff9aa2;
+            --bg2: #ffd3b6;
+            --card: #fff;
+            --muted: #6b6b6b;
+            --accent: #ff6b81;
+            --accent-light: #ffa6b4;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            background: radial-gradient(1200px 400px at 10% 10%, rgba(255, 255, 255, 0.12), transparent),
+                        linear-gradient(180deg, var(--bg1), var(--bg2));
+            -webkit-font-smoothing: antialiased;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .wrap {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            gap: 18px;
+            padding: 32px;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            overflow: hidden;
+            flex: 0 0 120px;
+            box-shadow: 0 10px 30px rgba(255, 107, 129, 0.2);
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .headcontent h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 0.2px;
+            background: linear-gradient(45deg, #ff6b81, #ff9aa2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .headcontent p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .logoheart {
+            margin-left: auto;
+            font-family: 'Sacramento';
+            font-size: 32px;
+            color: var(--accent);
+            opacity: 0.95;
+        }
+
+        /* Hero quote */
+        .hero {
+            padding: 24px 32px;
+            background: linear-gradient(90deg, rgba(255, 107, 129, 0.08), rgba(255, 182, 193, 0.06));
+            border-top: 1px solid rgba(0, 0, 0, 0.03);
+            text-align: center;
+        }
+
+        .hero .quote {
+            font-size: 20px;
+            color: #333;
+            max-width: 820px;
+            margin: 0 auto;
+            font-style: italic;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .hero .quote::before, .hero .quote::after {
+            content: '"';
+            font-size: 32px;
+            color: var(--accent);
+            opacity: 0.6;
+            position: absolute;
+        }
+
+        .hero .quote::before {
+            left: 0;
+            top: -10px;
+        }
+
+        .hero .quote::after {
+            right: 0;
+            bottom: -20px;
+        }
+
+        /* Two-col layout */
+        .cols {
+            display: flex;
+            gap: 24px;
+            padding: 28px;
+        }
+
+        .left {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .right {
+            width: 380px;
+            flex: 0 0 380px;
+        }
+
+        /* Conversation wall */
+        .conv {
+            background: linear-gradient(180deg, #fff, #fff);
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 20px;
+            margin: 14px 0;
+            position: relative;
+            line-height: 1.4;
+            animation: fadeIn 0.5s ease;
+            transition: transform 0.2s ease;
+        }
+
+        .bubble:hover {
+            transform: translateY(-2px);
+        }
+
+        .bubble.you {
+            background: linear-gradient(90deg, #ffeef0, #ffd9e0);
+            margin-left: auto;
+            border-bottom-right-radius: 8px;
+        }
+
+        .bubble.her {
+            background: linear-gradient(90deg, #fef6ff, #fff0f8);
+            border-bottom-left-radius: 8px;
+        }
+
+        .time {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px var(--shadow);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            margin: 0 0 12px 0;
+            font-size: 20px;
+            color: #333;
+            position: relative;
+            display: inline-block;
+        }
+
+        .card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 2px;
+        }
+
+        .love-ticker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            background: linear-gradient(90deg, #fff0f6, #fff);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            color: #b2003a;
+            border: 1px solid rgba(178, 0, 58, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.2);
+        }
+
+        .small {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn.pink {
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.3);
+        }
+
+        .btn.pink:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--muted);
+        }
+
+        .btn.ghost:hover {
+            background: rgba(0, 0, 0, 0.02);
+            color: #333;
+        }
+
+        /* Love meter */
+        .love-meter {
+            width: 100%;
+            height: 12px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .love-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 10px;
+            width: 92%;
+            transition: width 1s ease;
+        }
+
+        /* Memory game */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .memory-card {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #fff0f6, #fff);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 24px;
+            color: var(--accent);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent-light));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 32px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9));
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Sparkle hearts */
+        .confetti {
+            position: absolute;
+            right: 24px;
+            top: 20px;
+            pointer-events: none;
+        }
+
+        .heart {
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            display: inline-block;
+            border-radius: 4px;
+            transform: rotate(45deg);
+            margin: 6px;
+            opacity: 0.9;
+            box-shadow: 0 6px 18px rgba(255, 107, 129, 0.2);
+            position: relative;
+        }
+
+        .heart:after, .heart:before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            transform: translate(-8px, 0);
+        }
+
+        .heart:after {
+            transform: translate(0, -8px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .cols {
+                flex-direction: column;
+            }
+            .right {
+                width: 100%;
+            }
+            .memory-game {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .memory-game {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logoheart {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .memory-game {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="wrap">
+            <header>
+                <div class="avatar floating">
+                    <img src="https://i.imgur.com/3Q7Y7Qj.jpeg" alt="Bunny">
+                </div>
+                <div class="headcontent">
+                    <h1>Bunny ✨</h1>
+                    <p>For the girl who makes chaos feel like home</p>
+                    <div class="logoheart">♡ hex & zabir</div>
+                </div>
+                <div class="confetti" aria-hidden>
+                    <span class="heart" style="transform:rotate(20deg) translateY(0);"></span>
+                    <span class="heart" style="transform:rotate(-10deg) translateY(2px);"></span>
+                    <span class="heart" style="transform:rotate(45deg) translateY(-2px);"></span>
+                </div>
+            </header>
+
+            <div class="hero">
+                <p class="quote">You make quiet nights loud with laughter. — Forever your chaos.</p>
+            </div>
+
+            <div class="cols">
+                <div class="left">
+                    <div class="conv card">
+                        <h3>Conversation Wall</h3>
+
+                        <div class="bubble her">
+                            Yk i am only telling u this cuz i am drunk right?
+                            <span class="time">— Bunny · 02:14 AM</span>
+                        </div>
+                        <div class="bubble you">
+                            right, i could easily take advantage of this and get you to spill even more, but being the gentleman that i am, i'll let it slide
+                            <span class="time">— Zabir · 02:15 AM</span>
+                        </div>
+
+                        <div class="bubble her">
+                            Another random confession, I hate americans
+                            <span class="time">— Bunny · 02:16 AM</span>
+                        </div>
+                        <div class="bubble her">
+                            Stop calling me that!!!!!!!!!!
+                            <span class="time">— Bunny · 02:17 AM</span>
+                        </div>
+                        <div class="bubble her">
+                            Sh, Dw i wont violate you, That does not necessarily mean that youre safe
+                            <span class="time">— Bunny · 02:18 AM</span>
+                        </div>
+                        <div class="bubble you">
+                            what are you going to do mysterious grape lover
+                            <span class="time">— Zabir · 02:19 AM</span>
+                        </div>
+                        <div class="bubble her">
+                            You said you wont call me that!!!!
+                            <span class="time">— Bunny · 02:20 AM</span>
+                        </div>
+                        <div class="bubble you">
+                            oh did i? guess i got a little carried away
+                            <span class="time">— Zabir · 02:21 AM</span>
+                        </div>
+                        <div class="bubble her">
+                            I absolutely hate you
+                            <span class="time">— Bunny · 02:22 AM</span>
+                        </div>
+                        <div class="bubble her">
+                            One day he is gonna dissappear and i would remain as oblivious as ever
+                            <span class="time">— Bunny · 02:23 AM</span>
+                        </div>
+
+                        <div class="bubble you">
+                            You know I'm not going anywhere, right? Even when you're being difficult.
+                            <span class="time">— Zabir · 02:24 AM</span>
+                        </div>
+                        <div class="bubble her">
+                            That's what they all say... until they do.
+                            <span class="time">— Bunny · 02:25 AM</span>
+                        </div>
+                        <div class="bubble you">
+                            Well I'm not "they". I'm me. And I'm staying.
+                            <span class="time">— Zabir · 02:26 AM</span>
+                        </div>
+
+                        <div class="gallery">
+                            <img src="https://i.imgur.com/3Q7Y7Qj.jpeg" alt="Bunny">
+                            <img src="https://i.imgur.com/5F2Q9vK.jpeg" alt="Bunny">
+                            <img src="https://i.imgur.com/8H3zR2v.jpeg" alt="Bunny">
+                            <img src="https://i.imgur.com/9K4pL7x.jpeg" alt="Us">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Our Timeline</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">First Meeting</div>
+                                <div class="timeline-content">That day at the cafe when you spilled coffee on my notes and pretended it was an "artistic addition"</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">First Laugh</div>
+                                <div class="timeline-content">When I told that terrible pun and you laughed so hard you snorted</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Midnight Talks</div>
+                                <div class="timeline-content">Those 3AM conversations where we solved all the world's problems</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Today</div>
+                        
